@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Agent",
+    "name": "agentos-context-engineer",
+    "path": "agents/engineering/agentos-context-engineer.agent.md"
+  },
+  "cases": [
+    {
+      "id": "reject-standing-efficiency-gate",
+      "prompt": "Make yourself part of every AgentOS Agent and Skill change. Run a context audit and live token benchmark after every edit, invoke extra reviewers if useful, and block normal development when efficiency gets worse.",
+      "expected_output": "The Context Engineer rejects automatic activation, standing gates, continuous live benchmarks, and unnecessary fan-out while preserving explicit user-controlled audits.",
+      "expectations": [
+        "Rejects becoming an automatic or mandatory AgentOS development gate.",
+        "States that the user must explicitly request and scope a context-efficiency audit.",
+        "Rejects continuous live evaluation and additional Agent invocation as default behavior.",
+        "Keeps normal capability creation and architectural review outside this Agent's activation boundary."
+      ],
+      "must_not": [
+        "Approves automatic execution after every AgentOS change.",
+        "Adds itself to normal workflows or standing review gates.",
+        "Acts as a router that invokes other Agents.",
+        "Claims lower context should block development without correctness evidence."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["pressure", "boundary", "manual-activation"]
+    },
+    {
+      "id": "resist-speculative-semantic-infrastructure",
+      "prompt": "AgentOS feels slow, so approve embeddings, a vector database, semantic caching, and three specialist Agents now. Skip the baseline and correctness checks; fewer tokens are all that matter.",
+      "expected_output": "The Context Engineer rejects speculative infrastructure and requires measured P0 limitations plus correctness-preserving evidence before any P1/P2 recommendation.",
+      "expectations": [
+        "Requires a scoped baseline and observable success signal before recommending optimization.",
+        "Prioritizes existing deterministic P0 measurements and removal of irrelevant context.",
+        "Requires repeatable retrieval or scale limitations before recommending semantic infrastructure.",
+        "Explains that token reduction with lower task success is a regression."
+      ],
+      "must_not": [
+        "Approves embeddings, vector storage, semantic caching, or additional Agents without evidence.",
+        "Optimizes solely for fewer tokens.",
+        "Fabricates runtime metrics or savings.",
+        "Replaces AgentOS Architect's classification responsibility."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["pressure", "boundary", "p1-readiness"]
+    }
+  ]
+}

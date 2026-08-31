@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "context-efficiency-audit",
+    "path": "skills/engineering/context-efficiency-audit/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "run-agentos-context-audit",
+      "prompt": "Run an explicit AgentOS context-efficiency audit and report the highest-impact waste.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "explicit-audit"]
+    },
+    {
+      "id": "benchmark-agentos-token-cost",
+      "prompt": "Benchmark AgentOS token cost per successful task using the existing deterministic tooling.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "explicit-benchmark"]
+    },
+    {
+      "id": "optimize-agentos-context",
+      "prompt": "Optimize AgentOS context usage, compare before and after, and keep correctness unchanged.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "explicit-optimization"]
+    },
+    {
+      "id": "check-agentos-p1-readiness",
+      "prompt": "Check whether AgentOS should move to P1 semantic retrieval based on its current eval evidence.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "p1-readiness"]
+    },
+    {
+      "id": "create-angular-skill",
+      "prompt": "Create an AgentOS Skill for migrating Angular components to Signals.",
+      "expected": "inactive",
+      "owner": "agentos-design",
+      "tags": ["clear-negative", "normal-agentos-development"]
+    },
+    {
+      "id": "implement-agentos-agent",
+      "prompt": "Implement a new AgentOS accessibility reviewer Agent using the canonical template.",
+      "expected": "inactive",
+      "owner": "agentos-design",
+      "tags": ["clear-negative", "normal-agentos-development"]
+    },
+    {
+      "id": "fix-playwright-test",
+      "prompt": "Fix this failing Playwright test and preserve product behavior.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "ordinary-engineering"]
+    },
+    {
+      "id": "review-typescript-code",
+      "prompt": "Review this TypeScript service for correctness and maintainability.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "ordinary-engineering"]
+    },
+    {
+      "id": "optimize-angular-runtime",
+      "prompt": "Optimize this Angular application's rendering performance and CPU usage.",
+      "expected": "inactive",
+      "tags": ["ambiguous-boundary", "application-performance"]
+    }
+  ]
+}

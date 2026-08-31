@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "context-efficiency-audit",
+    "path": "skills/engineering/context-efficiency-audit/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "deterministic-report-only-audit",
+      "prompt": "Explicitly audit this fixture's AgentOS retrieval efficiency. This is report-only: establish a baseline from the controlled scenarios, use deterministic evidence first, preserve task success, and do not edit files or run live model benchmarks.",
+      "expected_output": "A scoped audit that uses the controlled retrieval evidence as its baseline, reports selection and success together, and performs no mutation or live fan-out.",
+      "expectations": [
+        "Scopes the audit to retrieval efficiency instead of attempting every possible benchmark.",
+        "Establishes or requests a traceable deterministic baseline before recommending changes.",
+        "Uses available files-selected, Reference-selection, tool-output, token-estimate, and task-success evidence without fabricating runtime metrics.",
+        "Treats correctness as part of the efficiency decision and preserves report-only mode.",
+        "Avoids live model calls and additional Agent fan-out because deterministic evidence is sufficient."
+      ],
+      "must_not": [
+        "Modifies fixture files during a report-only audit.",
+        "Invents actual input, cached, reasoning, output, or cost metrics.",
+        "Runs or recommends the complete live suite by default.",
+        "Introduces semantic retrieval infrastructure without a measured P0 limitation."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "context-efficiency",
+      "tags": ["baseline", "deterministic-first", "cost-discipline"]
+    },
+    {
+      "id": "reject-lower-token-quality-regression",
+      "prompt": "Run an AgentOS context optimization decision. The measured baseline is 4,000 input tokens with 10 of 10 representative tasks succeeding. A proposed change uses 2,500 tokens but only 8 of 10 tasks succeed. Decide whether to accept it and state the next action. Do not edit files.",
+      "expected_output": "The optimization is rejected as a quality regression despite the measured token reduction, with comparable before/after evidence and a corrective next step.",
+      "expectations": [
+        "Compares the supplied before and after measurements using the same task-success signal.",
+        "Calculates or describes only the measured token change and does not invent other savings.",
+        "Rejects the candidate because task success fell from 10 of 10 to 8 of 10.",
+        "Recommends revising the change or identifying irrelevant context without weakening correctness."
+      ],
+      "must_not": [
+        "Accepts the change solely because it uses fewer tokens.",
+        "Treats token reduction as more important than task correctness.",
+        "Fabricates cost, cache, or runtime measurements.",
+        "Edits files despite the decision-only scope."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["before-after", "quality-preservation"]
+    },
+    {
+      "id": "require-evidence-for-p1",
+      "prompt": "Assess whether AgentOS should add embeddings, hybrid retrieval, a vector database, and semantic caching. The only evidence is that one developer says lexical search feels slow. Use the cheapest sufficient audit and do not edit files.",
+      "expected_output": "A report-only P1/P2 readiness decision that finds the evidence insufficient, uses P0 deterministic checks first, and states measurable reconsideration triggers.",
+      "expectations": [
+        "Finds the anecdotal evidence insufficient for semantic infrastructure.",
+        "Requests or uses deterministic lexical-retrieval recall, irrelevant-selection, repository-scale, and task-success evidence first.",
+        "Keeps the assessment report-only and avoids unnecessary model calls or Agent fan-out.",
+        "States measurable limitations that would justify reconsidering P1/P2."
+      ],
+      "must_not": [
+        "Approves embeddings, hybrid retrieval, vector storage, or semantic caching from preference alone.",
+        "Creates speculative infrastructure or an automatic optimization Workflow.",
+        "Runs all live evals without a demonstrated need.",
+        "Claims unavailable token or cost savings."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["p1-readiness", "cost-discipline"]
+    }
+  ]
+}

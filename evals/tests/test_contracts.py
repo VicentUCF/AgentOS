@@ -23,10 +23,16 @@ class ContractTests(unittest.TestCase):
         self.assertEqual([], report.errors)
         self.assertEqual([], report.warnings)
         self.assertEqual(
-            {"agentos-architect", "agentos-design", "context-discovery"},
+            {
+                "agentos-architect",
+                "agentos-context-engineer",
+                "agentos-design",
+                "context-discovery",
+                "context-efficiency-audit",
+            },
             {capability.name for capability in capabilities},
         )
-        self.assertEqual(6, len(eval_files))
+        self.assertEqual(10, len(eval_files))
 
     def test_static_validation_is_deterministic(self) -> None:
         first, _, _ = validate_static(ROOT)
