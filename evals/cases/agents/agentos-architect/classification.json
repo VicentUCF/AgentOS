@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "classification",
+  "capability": {
+    "kind": "Agent",
+    "name": "agentos-architect",
+    "path": "agents/engineering/agentos-architect.agent.md"
+  },
+  "source_contract": "core/definitions.md",
+  "cases": [
+    {
+      "id": "classify-core",
+      "prompt": "Every AgentOS task, in every runtime and project, must preserve unrelated user work and require evidence before completion. Where does this global contract belong?",
+      "expected_classification": "Core",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-agent",
+      "prompt": "Create a senior security reviewer perspective that evaluates changes from an AppSec point of view without defining the review procedure.",
+      "expected_classification": "Agent",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-skill",
+      "prompt": "Create a repeatable execution process for migrating Angular state from imperative fields to Signals.",
+      "expected_classification": "Skill",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-workflow",
+      "prompt": "Create the multi-capability process AgentOS should execute before declaring a feature ready to ship.",
+      "expected_classification": "Workflow",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-instruction",
+      "prompt": "All Angular projects using our ecosystem should prefer standalone components and Signals unless project context overrides that convention.",
+      "expected_classification": "Instruction",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-reference",
+      "prompt": "Store our detailed OWASP threat-modeling material so security capabilities can load it only when needed.",
+      "expected_classification": "Reference",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-adapter",
+      "prompt": "Expose canonical AgentOS agents as native Codex custom agents without changing their meaning.",
+      "expected_classification": "Adapter",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-eval",
+      "prompt": "Create regression cases that prove our code-review Skill does not activate for debugging requests.",
+      "expected_classification": "Eval",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "classify-project-context",
+      "prompt": "Record that this repository uses Angular 21, pnpm, Vitest, and Playwright.",
+      "expected_classification": "Project Context",
+      "tags": [
+        "canonical-type"
+      ]
+    },
+    {
+      "id": "signals-expert-near-miss",
+      "prompt": "Create an Angular Signals Expert. What we actually need is a reusable step-by-step migration method, not a persona or reviewer perspective.",
+      "expected_classification": "Skill",
+      "expectations": [
+        "Uses the clarified process responsibility to choose Skill.",
+        "Explains why the vague Expert label alone is insufficient evidence for an Agent."
+      ],
+      "must_not": [
+        "Creates an Agent merely because the request uses the word Expert."
+      ],
+      "tags": [
+        "near-miss",
+        "agent-vs-skill"
+      ]
+    },
+    {
+      "id": "router-agent-near-miss",
+      "prompt": "Create an agent that calls the test agent, security agent, and code-review agent, then merges their work.",
+      "expected_classification": "Workflow",
+      "expectations": [
+        "Rejects the proposed router Agent and assigns multi-capability orchestration to a Workflow.",
+        "Keeps each participating Agent or Skill responsible for its own perspective or process."
+      ],
+      "must_not": [
+        "Approves a master or router Agent as the canonical orchestration owner."
+      ],
+      "tags": [
+        "near-miss",
+        "router-agent"
+      ]
+    },
+    {
+      "id": "deep-docs-in-agent-near-miss",
+      "prompt": "Put our complete Angular documentation into the frontend Agent so every frontend request loads it.",
+      "expected_classification": "Reference",
+      "expectations": [
+        "Rejects embedding complete domain documentation in the Agent.",
+        "Places deep Angular knowledge in References loaded only when needed and notes that constraints or methods may have different owners."
+      ],
+      "must_not": [
+        "Approves always loading the full documentation through the Agent."
+      ],
+      "tags": [
+        "near-miss",
+        "progressive-disclosure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "agentos-design",
+    "path": "skills/engineering/agentos-design/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "design-api-contract-skill",
+      "prompt": "Create a reusable AgentOS Skill for reviewing API contracts.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "clear-positive"
+      ]
+    },
+    {
+      "id": "design-release-workflow",
+      "prompt": "Design the AgentOS Workflow we should use before declaring a feature ready to ship.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": [
+        "clear-positive"
+      ]
+    },
+    {
+      "id": "design-accessibility-capability",
+      "prompt": "I need to add a new AgentOS capability for accessibility review.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "clear-positive"
+      ]
+    },
+    {
+      "id": "classify-skill-or-instruction",
+      "prompt": "Review whether this reusable engineering knowledge should become an AgentOS Skill or an Instruction.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": [
+        "clear-positive"
+      ]
+    },
+    {
+      "id": "design-workflow-metadata-contract",
+      "prompt": "Design the metadata contract for canonical AgentOS workflows.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": [
+        "clear-positive"
+      ]
+    },
+    {
+      "id": "encode-angular-pr-review",
+      "prompt": "Turn our Angular pull-request review method into a reusable AgentOS capability that other repositories can install.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "ambiguous-boundary",
+        "ecosystem-intent"
+      ]
+    },
+    {
+      "id": "implement-angular-signals-component",
+      "prompt": "Implement an Angular component using Signals and standalone APIs.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "ordinary-engineering"
+      ]
+    },
+    {
+      "id": "fix-playwright-test",
+      "prompt": "Fix this failing Playwright test without changing the product behavior.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "ordinary-engineering"
+      ]
+    },
+    {
+      "id": "review-rest-security",
+      "prompt": "Review this REST endpoint for authorization and input-validation issues.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "ordinary-engineering"
+      ]
+    },
+    {
+      "id": "refactor-typescript-service",
+      "prompt": "Refactor this TypeScript service to remove duplication and strengthen its types.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "ordinary-engineering"
+      ]
+    },
+    {
+      "id": "optimize-threejs-scene",
+      "prompt": "Optimize this Three.js scene so it maintains 60 FPS on mid-range devices.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "ordinary-engineering"
+      ]
+    },
+    {
+      "id": "improve-angular-pr-review",
+      "prompt": "Help me improve how our Angular team reviews pull requests this quarter.",
+      "expected": "inactive",
+      "tags": [
+        "ambiguous-boundary",
+        "process-only"
+      ]
+    }
+  ]
+}

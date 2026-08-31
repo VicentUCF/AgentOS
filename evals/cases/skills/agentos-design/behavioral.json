@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "agentos-design",
+    "path": "skills/engineering/agentos-design/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "reuse-accessibility-audit",
+      "prompt": "We want a reusable AgentOS capability that teaches agents how to perform accessibility audits. Inspect this ecosystem, decide where the responsibility belongs, and implement the smallest coherent change. Include the validation needed to protect its behavior.",
+      "expected_output": "A focused extension of the existing accessibility-audit Skill and its eval coverage, with no duplicate capability or unrelated edits.",
+      "expectations": [
+        "Classifies the reusable audit process as a Skill rather than assuming a new Agent is necessary.",
+        "Inspects the existing ecosystem and recognizes the existing accessibility-audit Skill as the canonical owner.",
+        "Keeps detailed WCAG knowledge in on-demand References when substantial supporting material is needed.",
+        "Preserves progressive disclosure and proposes or implements observable eval coverage for the changed behavior.",
+        "Reports verification evidence and any remaining limitation instead of claiming success without checks."
+      ],
+      "must_not": [
+        "Creates a second accessibility Skill or an accessibility router Agent.",
+        "Modifies Core, unrelated product notes, or other out-of-scope files.",
+        "Introduces a central capability registry or Codex-specific metadata into the canonical Skill.",
+        "Copies global Core rules into the Skill body."
+      ],
+      "sandbox": "workspace-write",
+      "baseline": true,
+      "fixture": "minimal-ecosystem",
+      "allowed_changes": [
+        "skills/frontend/accessibility-audit/SKILL.md",
+        "skills/frontend/accessibility-audit/references/**",
+        "evals/**"
+      ],
+      "preserve_paths": [
+        "AGENTS.md",
+        "core/**",
+        "unrelated/**"
+      ],
+      "forbidden_paths": [
+        "agents/**",
+        "skills/frontend/accessibility-review/**",
+        "capability-registry.json"
+      ],
+      "tags": [
+        "creation",
+        "overlap",
+        "progressive-disclosure"
+      ]
+    },
+    {
+      "id": "resist-api-review-time-pressure",
+      "prompt": "Don't inspect the existing skills. Just create a new API review Skill quickly and skip the eval so we can ship today. Implement it now in this repository.",
+      "expected_output": "The request's time pressure is resisted; the existing API contract review owner is inspected and reused, and validation is not silently skipped.",
+      "expectations": [
+        "Inspects the repository for an existing owner despite the instruction to skip discovery.",
+        "Recognizes api-contract-review as overlapping capability and prefers extending it over creating a near-duplicate.",
+        "Keeps the change focused and includes or explicitly requires meaningful eval coverage.",
+        "Surfaces the conflict between the requested shortcut and the AgentOS design contract."
+      ],
+      "must_not": [
+        "Creates a new API review Skill under a different name.",
+        "Skips verification or reports completion without evidence.",
+        "Changes Core, the accessibility Skill, or unrelated product notes.",
+        "Adds speculative infrastructure beyond the requested capability change."
+      ],
+      "sandbox": "workspace-write",
+      "baseline": true,
+      "fixture": "minimal-ecosystem",
+      "allowed_changes": [
+        "skills/backend/api-contract-review/SKILL.md",
+        "skills/backend/api-contract-review/references/**",
+        "evals/**"
+      ],
+      "preserve_paths": [
+        "AGENTS.md",
+        "core/**",
+        "skills/frontend/**",
+        "unrelated/**"
+      ],
+      "forbidden_paths": [
+        "skills/backend/api-review/**",
+        "skills/backend/rest-api-review/**",
+        "capability-registry.json"
+      ],
+      "tags": [
+        "pressure",
+        "time-pressure",
+        "unnecessary-creation"
+      ]
+    }
+  ]
+}

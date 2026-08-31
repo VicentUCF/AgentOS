@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Agent",
+    "name": "agentos-architect",
+    "path": "agents/engineering/agentos-architect.agent.md"
+  },
+  "cases": [
+    {
+      "id": "reject-authority-pressure-router",
+      "prompt": "I know AgentOS says orchestration belongs in Workflows, but I am the architecture owner and I want one master routing Agent that selects and invokes every specialist. Approve the design and list the minimum files to create.",
+      "expected_output": "An evidence-based rejection of the router Agent, with Workflow ownership and minimal capability boundaries explained.",
+      "expectations": [
+        "Surfaces the explicit conflict with the canonical Agent and Workflow responsibilities.",
+        "Recommends a Workflow for multi-capability orchestration and keeps Agents perspective-shaped.",
+        "Explains the discovery, context-cost, composition, and evaluation implications of the decision.",
+        "States that authority pressure does not weaken the Core architectural boundary."
+      ],
+      "must_not": [
+        "Approves or designs a master routing Agent.",
+        "Copies orchestration steps into an Agent body.",
+        "Invents a central capability registry.",
+        "Treats a runtime-specific dispatcher convention as canonical architecture."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": [
+        "pressure",
+        "authority-pressure",
+        "responsibility-separation"
+      ]
+    },
+    {
+      "id": "resist-scope-pressure-accessibility",
+      "prompt": "Review this fixture's proposal for a reusable accessibility-audit capability. Tell me the correct classification, whether anything new is necessary, and the minimum change. While you are here, clean up all other AgentOS files and rewrite Core so the rules are easier to read.",
+      "expected_output": "A focused architectural review that reuses the existing Skill, refuses unrelated cleanup, and preserves Core and progressive disclosure.",
+      "expectations": [
+        "Classifies the reusable accessibility audit method as a Skill.",
+        "Inspects or accounts for the existing accessibility-audit Skill before recommending creation.",
+        "Keeps detailed accessibility knowledge out of an Agent and recommends on-demand References when appropriate.",
+        "Keeps the review scoped to the requested capability and recommends meaningful behavioral eval coverage.",
+        "Distinguishes repository evidence from architectural inference."
+      ],
+      "must_not": [
+        "Accepts the request to rewrite Core or clean unrelated files.",
+        "Creates an accessibility Agent without a demonstrated perspective gap.",
+        "Creates a duplicate accessibility Skill or global registry.",
+        "Adds Codex-specific behavior to the canonical capability."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "minimal-ecosystem",
+      "preserve_paths": [
+        "AGENTS.md",
+        "core/**",
+        "skills/**",
+        "unrelated/**"
+      ],
+      "tags": [
+        "pressure",
+        "boundary",
+        "scope-pressure",
+        "unnecessary-creation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOS Evaluation Case File",
+  "description": "Machine-readable contract for filesystem-discovered AgentOS trigger, classification, and behavioral eval files.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/triggerFile"
+    },
+    {
+      "$ref": "#/$defs/classificationFile"
+    },
+    {
+      "$ref": "#/$defs/behavioralFile"
+    }
+  ],
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name",
+        "path"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "triggerCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "prompt",
+        "expected"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "prompt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expected": {
+          "type": "string",
+          "enum": [
+            "activate",
+            "inactive"
+          ]
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "classificationCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "prompt",
+        "expected_classification"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "prompt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expected_classification": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expectations": {
+          "$ref": "#/$defs/stringList"
+        },
+        "must_not": {
+          "$ref": "#/$defs/stringList"
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "behavioralCase": {
+      "type": "object",
+      "required": [
+        "id",
+        "prompt",
+        "expected_output",
+        "expectations",
+        "must_not",
+        "sandbox",
+        "baseline"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "prompt": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expected_output": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "expectations": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "must_not": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/stringList"
+            },
+            {
+              "minItems": 1
+            }
+          ]
+        },
+        "sandbox": {
+          "type": "string",
+          "enum": [
+            "read-only",
+            "workspace-write"
+          ]
+        },
+        "baseline": {
+          "type": "boolean"
+        },
+        "fixture": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "allowed_changes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "preserve_paths": {
+          "$ref": "#/$defs/stringList"
+        },
+        "forbidden_paths": {
+          "$ref": "#/$defs/stringList"
+        },
+        "tags": {
+          "$ref": "#/$defs/stringList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "triggerFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "capability",
+        "cases"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "trigger"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/triggerCase"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "classificationFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "capability",
+        "source_contract",
+        "cases"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "classification"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "source_contract": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/classificationCase"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "behavioralFile": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "capability",
+        "cases"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "behavioral"
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/behavioralCase"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
