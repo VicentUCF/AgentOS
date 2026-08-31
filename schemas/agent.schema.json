@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOS Agent Metadata",
+  "description": "Validates the canonical discovery metadata in an Agent's frontmatter. Behavioral Markdown is outside this schema.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable lowercase kebab-case agent identifier. AgentOS-provided agents use the narrower agentos-<role> convention."
+    },
+    "description": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Concise discovery text stating the perspective and when it applies."
+    }
+  },
+  "required": [
+    "name",
+    "description"
+  ],
+  "additionalProperties": true
+}

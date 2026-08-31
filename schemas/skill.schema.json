@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOS Skill Metadata",
+  "description": "Validates the canonical discovery metadata in an AgentOS skill's frontmatter. Process Markdown is outside this schema.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Stable lowercase kebab-case skill identifier."
+    },
+    "description": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Concise discovery text stating what the skill does and when it applies."
+    }
+  },
+  "required": [
+    "name",
+    "description"
+  ],
+  "additionalProperties": true
+}
