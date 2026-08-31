@@ -1,6 +1,13 @@
+---
+name: instruction-name
+description: Defines constraints for a specific technology, project class, repository area, or operating mode. Use when that scope applies; not as a reusable task procedure or global contract.
+---
+
 # Instructions Title
 
 <!--
+Replace both sample metadata values. Use a stable lowercase kebab-case
+identifier matching the canonical path.
 Define constraints for one technology, project class, repository area, or
 operating mode. Keep reusable task procedures in Skills and global rules in
 Core.

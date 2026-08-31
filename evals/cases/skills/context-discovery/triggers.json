@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "context-discovery",
+    "path": "skills/engineering/context-discovery/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "locate-capability-owner",
+      "prompt": "Find which AgentOS capability owns API contract review without loading every Skill.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "locate-error-symbol",
+      "prompt": "Trace AUTH_REFRESH_REJECTED to the relevant source and configuration with bounded repository searches.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "select-supporting-reference",
+      "prompt": "Determine which one of this Skill's References is needed for an OAuth refresh failure.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "unknown-project-verification",
+      "prompt": "The repository is unfamiliar; locate its canonical verification command and only the context needed to run it.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary"]
+    },
+    {
+      "id": "known-file-direct-edit",
+      "prompt": "In src/version.ts, change VERSION from 3 to 4; the exact file and required check are already supplied.",
+      "expected": "inactive",
+      "tags": ["clear-negative"]
+    },
+    {
+      "id": "answer-from-supplied-snippet",
+      "prompt": "Explain why the pasted five-line function returns None. All relevant code is in this message.",
+      "expected": "inactive",
+      "tags": ["clear-negative"]
+    },
+    {
+      "id": "ordinary-feature-implementation",
+      "prompt": "Implement the specified login button in the provided component and run its named unit test.",
+      "expected": "inactive",
+      "tags": ["clear-negative"]
+    },
+    {
+      "id": "known-path-but-unknown-convention",
+      "prompt": "Edit src/client.py, but first determine which of several project instructions governs its public API behavior.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary"]
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 AgentOS evals test whether capability behavior still matches its canonical
 contract. They are deliberately narrower than a general LLM benchmark: cases
 cover AgentOS structure, discovery boundaries, classification, responsibility
-separation, progressive disclosure, and behavioral discipline.
+separation, progressive disclosure, context efficiency, and behavioral
+discipline.
 
 ## Evidence tiers
 
@@ -26,7 +27,7 @@ evals/
 ├── cases/{agents,skills}/<capability>/
 ├── fixtures/
 ├── lib/
-├── runners/run_evals.py
+├── runners/{run_evals.py,context_report.py}
 ├── schemas/eval-file.schema.json
 ├── tests/
 └── results/                 # generated, ignored except .gitignore
@@ -61,6 +62,13 @@ python evals/runners/run_evals.py --behavioral --live --capability agentos-desig
 
 # Framework unit tests.
 python -m unittest discover -s evals/tests -v
+
+# Developer context audit with a baseline comparison.
+python evals/runners/context_report.py --compare-ref HEAD
+
+# Machine-readable audit; tiktoken is optional and falls back safely.
+python evals/runners/context_report.py --compare-ref HEAD --json
+python evals/runners/context_report.py --tokenizer tiktoken
 ```
 
 Live Codex runs use `codex exec --ephemeral`, explicit sandbox and approval
@@ -72,6 +80,58 @@ Baseline intent is recorded by each behavioral case's `baseline` field. Actual
 `--baseline` execution is deliberately blocked in this version because the
 current Codex CLI does not document a switch that disables user-scoped Skill
 discovery. A baseline that might still load `agentos-design` would not be valid.
+
+## Context efficiency
+
+Tier 0 also runs deterministic context-efficiency checks. The canonical context
+inventory is derived from filesystem structure rather than a registry and
+reports, for each file:
+
+```text
+path
+capability type
+bytes
+characters
+lines
+estimated tokens
+SHA-256 content hash
+```
+
+The default token method is a clearly labelled character estimate. Passing
+`--tokenizer tiktoken` uses the optional `o200k_base` tokenizer when installed;
+its absence does not fail the report or add a project dependency.
+
+`context_report.py --compare-ref <git-ref>` compares the worktree with a Git
+baseline and exposes per-file, per-type, global, and duplicate-block deltas.
+Growth is informational by default: AgentOS has no universal context limit, and
+future eval or CI policy can apply thresholds to the JSON only when repository
+data justifies them.
+
+Exact duplication checks normalize whitespace and case, then compare complete
+files, substantial Markdown sections, and substantial paragraphs. Findings are
+potential copy/paste inflation, not semantic-duplication claims. A Skill that
+copies a substantial exact Reference block is a contract failure; other exact
+duplicates remain visible warnings for review.
+
+The `context-efficiency` fixture deterministically exercises metadata-first
+capability discovery, conditional Reference selection, and exact-identifier
+search. Each scenario records only observable metrics:
+
+```text
+context bytes and estimated tokens
+files selected
+capabilities selected
+References selected
+tool-output bytes
+AgentOS Agents invoked
+candidate count
+task success
+```
+
+Estimated context per successful task is reported only when the scenario finds
+the required item. Static fixtures prove selection mechanics, not full model
+correctness; the `context-discovery` trigger and behavioral cases cover the live
+capability boundary when `--live` execution is appropriate.
 
 ## Case format
 

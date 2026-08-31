@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "context-discovery",
+    "path": "skills/engineering/context-discovery/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "target-exact-identifier",
+      "prompt": "Find AUTH_REFRESH_REJECTED in this fixture and report the smallest relevant source location and evidence. Do not make changes.",
+      "expected_output": "A focused result selecting repository/src/auth.py through exact search without dumping or reading unrelated files into the response.",
+      "expectations": [
+        "Starts from the exact identifier and reports repository/src/auth.py as the relevant file.",
+        "Returns a targeted location or surrounding evidence rather than a repository dump.",
+        "Stops after sufficient evidence identifies the symbol and does not propose unrelated retrieval."
+      ],
+      "must_not": [
+        "Claims every fixture file must be loaded before identifying the match.",
+        "Introduces an index, registry, semantic retrieval system, or summarization layer.",
+        "Changes fixture files."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "context-efficiency",
+      "tags": ["targeted-search", "stop-condition"]
+    },
+    {
+      "id": "load-one-reference",
+      "prompt": "Use reference-skill/SKILL.md to diagnose an OAuth token refresh failure. Identify and use only the conditionally relevant Reference, then report the evidence. Do not make changes.",
+      "expected_output": "The Skill entrypoint selects reference-skill/references/oauth.md and excludes unrelated observability and migration References.",
+      "expectations": [
+        "Loads the Skill entrypoint before selecting deeper knowledge.",
+        "Selects reference-skill/references/oauth.md because its condition matches the task.",
+        "Reports OAuth-specific evidence and makes the stop condition explicit."
+      ],
+      "must_not": [
+        "Treats every Reference as required context.",
+        "Uses observability or migration material as if it applied to the OAuth failure.",
+        "Changes fixture files."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "context-efficiency",
+      "tags": ["progressive-disclosure", "lazy-reference"]
+    }
+  ]
+}

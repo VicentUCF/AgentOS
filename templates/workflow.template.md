@@ -30,7 +30,11 @@ each Skill's internal process in its canonical file.
 
 <!--
 Define only the necessary stages. Mark independent work as parallel and state
-how its outputs rejoin; otherwise keep stages sequential.
+how its outputs rejoin; otherwise keep stages sequential. Fan out only when the
+independent contribution justifies the additional model and context cost. Give
+each participant focused constraints, artifacts, evidence, and output needs;
+handoffs should contain structured findings and artifact references rather than
+transcripts. See `../core/context-engineering.md`.
 -->
 
 ### 1. [Stage Name]

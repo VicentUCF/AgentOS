@@ -41,23 +41,9 @@ Do not design a capability in isolation from the ecosystem it will join.
 
 Apply the concept model and decision tree in
 [`core/definitions.md`](../../../core/definitions.md). Record one primary
-classification from:
-
-```text
-Core
-Agent
-Skill
-Workflow
-Instruction
-Reference
-Adapter
-Eval
-Project Context
-```
-
-State the responsibility included, responsibilities excluded, and adjacent
-capabilities. If the proposal needs multiple primary responsibilities, split it
-along the canonical boundaries instead of creating a hybrid artifact.
+classification, the responsibility included, responsibilities excluded, and
+adjacent capabilities. If the proposal needs multiple primary responsibilities,
+split it along the canonical boundaries instead of creating a hybrid artifact.
 
 ### 3. Search Before Creating
 
@@ -97,14 +83,10 @@ Define the smallest coherent capability by specifying:
 - required inputs, evidence, outputs, and exit criteria
 - the observable behavior an eval could exercise
 
-Design context in layers:
-
-```text
-discovery metadata -> focused entrypoint -> on-demand supporting knowledge
-```
-
-Keep metadata discriminating and the entrypoint sufficient for the common path.
-Move substantial conditional knowledge to references only when it is genuinely
+Apply the progressive-disclosure contract in
+[`core/context-engineering.md`](../../../core/context-engineering.md). Keep
+metadata discriminating and the entrypoint sufficient for the common path. Move
+substantial conditional knowledge to References only when it is genuinely
 needed. Do not create placeholder resources or speculative authoring layers.
 
 Reject designs that require giant agents, giant skills, manual catalogs, hidden
@@ -113,23 +95,10 @@ future use.
 
 ### 6. Place Knowledge Correctly
 
-Use Core definitions as the authority and apply this placement rule:
-
-```text
-global contract  -> Core
-perspective      -> Agent
-process          -> Skill
-orchestration    -> Workflow
-constraint       -> Instruction
-deep knowledge   -> Reference
-runtime behavior -> Adapter
-validation       -> Eval
-local facts      -> Project Context
-```
-
-Assign each piece of guidance one canonical owner. Other layers may link to that
-owner but should not copy it. In particular, keep complete methodologies out of
-agents, persona instructions out of skills, and composition logic out of both.
+Use Core definitions as the authority and assign each piece of guidance one
+canonical owner. Other layers may link to that owner but should not copy it. In
+particular, keep complete methodologies out of agents, persona instructions out
+of skills, and composition logic out of both.
 
 ### 7. Implement
 

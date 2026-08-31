@@ -1,0 +1,35 @@
+{
+  "scenarios": [
+    {
+      "id": "metadata-first-capability-discovery",
+      "kind": "capability-discovery",
+      "query": "review API contract compatibility and consumer impact",
+      "candidates": [
+        "capabilities/accessibility-audit/SKILL.md",
+        "capabilities/api-contract-review/SKILL.md",
+        "capabilities/release-readiness/WORKFLOW.md"
+      ],
+      "expected_paths": [
+        "capabilities/api-contract-review/SKILL.md"
+      ]
+    },
+    {
+      "id": "conditional-reference-loading",
+      "kind": "reference-loading",
+      "query": "diagnose OAuth token refresh failure",
+      "skill": "reference-skill/SKILL.md",
+      "expected_paths": [
+        "reference-skill/references/oauth.md"
+      ]
+    },
+    {
+      "id": "exact-identifier-search-scope",
+      "kind": "search-scope",
+      "query": "AUTH_REFRESH_REJECTED",
+      "repository": "repository",
+      "expected_paths": [
+        "repository/src/auth.py"
+      ]
+    }
+  ]
+}

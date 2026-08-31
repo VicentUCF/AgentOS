@@ -81,6 +81,12 @@ CAPABILITY_LAYOUTS = {
         "schema": "schemas/workflow.schema.json",
         "template": "templates/workflow.template.md",
     },
+    "Instruction": {
+        "root": "instructions",
+        "patterns": ("**/*.instructions.md", "**/INSTRUCTIONS.md"),
+        "schema": "schemas/instruction.schema.json",
+        "template": "templates/instructions.template.md",
+    },
 }
 
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
@@ -332,6 +338,11 @@ def _expected_identity(kind: str, path: Path) -> str:
         return path.name[: -len(suffix)] if path.name.endswith(suffix) else path.stem
     if kind == "Skill":
         return path.parent.name
+    if kind == "Instruction":
+        if path.name == "INSTRUCTIONS.md":
+            return path.parent.name
+        suffix = ".instructions.md"
+        return path.name[: -len(suffix)] if path.name.endswith(suffix) else path.stem
     if path.name == "WORKFLOW.md":
         return path.parent.name
     suffix = ".workflow.md"
@@ -736,6 +747,10 @@ def validate_static(root: Path, cases_root: Path | None = None) -> tuple[Report,
     report.extend(validate_markdown_links(root, capabilities))
     report.extend(eval_discovery_report)
     report.extend(validate_eval_files(root, eval_files, capabilities))
+    if cases_root is None:
+        from .context_efficiency import validate_context_efficiency
+
+        report.extend(validate_context_efficiency(root))
     return report.normalize(), capabilities, eval_files
 
 
