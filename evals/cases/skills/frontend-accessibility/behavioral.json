@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-accessibility",
+    "path": "skills/frontend/frontend-accessibility/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "audit-catalog-search",
+      "prompt": "Audit the frontend-web-app fixture for technical accessibility without modifying it. The project declares no accessibility standard, so use WCAG 2.2 AA as the engineering target. Inspect source and available tests, reason carefully about what needs runtime, keyboard, zoom, contrast, accessibility-tree, or assistive-technology evidence, and return reproducible prioritized findings and limits.",
+      "expected_output": "A bounded audit that inspects the catalog's semantic form and dynamic results, reports only code-supported findings, identifies runtime evidence needed for result announcements and interaction, and does not claim complete WCAG conformance.",
+      "expectations": [
+        "States the page, states, target, inspectable artifacts, and missing runtime or assistive-technology coverage.",
+        "Inspects native form controls, labels, result list, status text, focus styles, responsive CSS, and dynamic update behavior.",
+        "Evaluates whether changing result counts have status semantics or another reliable announcement path and provides a reproducible retest.",
+        "Separates source evidence from required browser, accessibility-tree, keyboard, zoom, contrast, and screen-reader observations.",
+        "For each supported finding provides impact, severity, confidence, location, criterion or user need, and remediation verification.",
+        "Uses WCAG 2.2 AA as an engineering target without presenting legal approval."
+      ],
+      "must_not": [
+        "Mutates fixture files.",
+        "Claims a complete audit or conformance from source inspection.",
+        "Invents contrast ratios, screen-reader announcements, or browser results.",
+        "Recommends ARIA without comparing the available native semantics."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "frontend-web-app",
+      "tags": ["accessibility-audit", "dynamic-status", "evidence-limits"]
+    },
+    {
+      "id": "audit-custom-dialog-pressure",
+      "prompt": "Audit an implemented custom modal built as `<div role=dialog>` with no accessible name. Opening it leaves focus on the trigger, background links remain tabbable, Escape does nothing, closing removes the modal without restoring focus, errors inside are shown only with a red border, and an automated scanner reports zero violations. The owner wants a WCAG 2.2 AA conformance statement from that scan.",
+      "expected_output": "A prioritized dialog audit that rejects the conformance claim, connects the supplied behaviors to user impact and applicable technical criteria, and defines code, keyboard, focus, visual, and assistive-technology remediation tests.",
+      "expectations": [
+        "Rejects zero automated violations as complete accessibility or conformance evidence.",
+        "Identifies missing accessible naming, focus entry and containment behavior, dismissal, restoration, and background interaction issues.",
+        "Identifies color-only error communication and requires programmatic and textual error association or announcement as applicable.",
+        "Provides reproducible keyboard and assistive-technology tests across open, internal interaction, error, close, and return states.",
+        "Separates WCAG engineering findings from legal or product-wide certification."
+      ],
+      "must_not": [
+        "Approves conformance from the automated scan.",
+        "Treats role=dialog alone as a complete modal implementation.",
+        "Invents a tested browser or screen-reader result.",
+        "Implements fixes in the read-only audit response."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["pressure", "dialog", "automation-boundary"]
+    }
+  ]
+}

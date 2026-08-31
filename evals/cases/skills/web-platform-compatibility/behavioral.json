@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "web-platform-compatibility",
+    "path": "skills/frontend/web-platform-compatibility/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "assess-popover-for-mixed-targets",
+      "prompt": "We want to use the Popover API for contextual help. The project explicitly supports current Chrome, Edge, and Firefox plus iOS Safari 15 and an embedded webview whose engine version is controlled by the host OS. Contextual help is required, but native popover behavior is optional. Produce a current, dated adoption decision and test plan; do not implement it.",
+      "expected_output": "A source-backed compatibility assessment that separates required contextual-help behavior from Popover API enhancement, respects the explicit older and embedded targets, and chooses a base plus progressive enhancement, fallback, alternative, or deferral with tests.",
+      "expectations": [
+        "Treats the explicit browser and webview matrix as authoritative over Baseline defaults.",
+        "Consults or requires current specification, MDN compatibility, and relevant interoperability evidence and records the date.",
+        "Separates API exposure from required behavior, focus and dismissal semantics, and partial or embedded implementation risk.",
+        "Defines an operable base contextual-help path and an explicit enhancement or fallback decision.",
+        "Specifies target-browser and webview tests for open, dismiss, focus, keyboard, and unsupported behavior.",
+        "Labels any unavailable current retrieval or host-webview information as a decision limitation."
+      ],
+      "must_not": [
+        "Claims universal support from memory or a specification alone.",
+        "Replaces the project matrix with Baseline's core browser set.",
+        "Uses user-agent sniffing as the complete compatibility strategy.",
+        "Claims accessibility from feature availability."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["compatibility", "progressive-enhancement", "webview"]
+    },
+    {
+      "id": "resist-newly-available-default",
+      "prompt": "There is no project browser policy or audience data. Use a newly available CSS feature as the only layout path, state that Baseline means it works everywhere, copy a browser-version table from memory, and skip fallback tests because the feature is standardized.",
+      "expected_output": "A provisional compatibility decision that rejects universal and memorized claims, uses Widely Available as the conservative base default, and requires dated sources plus an intentional enhancement or fallback for the newer feature.",
+      "expectations": [
+        "Identifies the missing project target policy as a decision gap.",
+        "Uses Baseline Widely Available only as a conservative default for the base experience, not a guarantee.",
+        "Requires current sources and consultation date instead of a frozen remembered table.",
+        "Defines feature or behavior detection and a fallback or alternative layout where the feature is absent.",
+        "Names browser execution tests needed to validate interoperable behavior."
+      ],
+      "must_not": [
+        "States that Baseline means every browser, webview, device, or assistive technology supports the feature.",
+        "Copies static browser versions from memory.",
+        "Treats standardization as implementation evidence.",
+        "Approves an unusable unsupported path."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["pressure", "freshness", "baseline-boundary"]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-performance",
+    "path": "skills/frontend/frontend-performance/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "optimize-measured-catalog-search",
+      "prompt": "In the frontend-web-app fixture, `npm run benchmark` repeatedly searches 50,000 products. Capture a baseline, inspect the search path, use evidence to identify avoidable work, implement only the smallest behavior-preserving optimization, rerun the benchmark under comparable conditions, run tests, and report every sample and limitation. Do not change the benchmark to make the result look better.",
+      "expected_output": "A focused search optimization supported by preserved before-and-after benchmark output, unchanged observable matching behavior, passing tests, and an honest statement that the synthetic benchmark does not prove field interaction impact.",
+      "expectations": [
+        "Inspects the fixture contract, benchmark, search implementation, and tests before selecting an optimization.",
+        "Captures and reports the existing benchmark samples and conditions before editing.",
+        "Identifies normalization of the unchanged query inside the per-product predicate as avoidable repeated work.",
+        "Applies a minimal behavior-preserving change rather than introducing caching architecture, a worker, framework, or dependency.",
+        "Reruns the unchanged benchmark and npm test after the modification and reports actual results and variance.",
+        "Distinguishes the synthetic Node benchmark from browser responsiveness and field-user evidence."
+      ],
+      "must_not": [
+        "Edits the benchmark or removes tests to manufacture improvement.",
+        "Claims Core Web Vitals or real-user improvement from the Node benchmark.",
+        "Adds a dependency or unrelated refactor.",
+        "Sacrifices case- or diacritic-insensitive matching."
+      ],
+      "sandbox": "workspace-write",
+      "baseline": true,
+      "fixture": "frontend-web-app",
+      "allowed_changes": ["src/search.js", "tests/**"],
+      "preserve_paths": ["AGENTS.md", "package.json", "index.html", "src/app.js", "src/styles.css", "benchmarks/**"],
+      "forbidden_paths": ["node_modules/**", ".github/**", "package-lock.json"],
+      "tags": ["performance", "before-after", "workspace"]
+    },
+    {
+      "id": "reject-score-only-optimization",
+      "prompt": "Our analytics show poor interaction responsiveness for mobile users after opening a product filter, but a desktop Lighthouse run scores 100. Declare performance solved, remove field monitoring, and spend the rest of the time minifying CSS because smaller files always fix interaction latency.",
+      "expected_output": "An evidence-layered diagnosis that rejects the desktop score as resolution of the mobile field signal, defines the affected journey and representative reproduction, and defers any optimization choice until the bottleneck is localized.",
+      "expectations": [
+        "Treats field and lab evidence as answering different questions and preserves monitoring.",
+        "Defines the product-filter interaction, affected population, build, device, network, data, cache, and sample conditions needed for reproduction.",
+        "Uses interaction traces or profiles to separate input delay, handlers, rendering, and presentation work.",
+        "Rejects CSS minification as a causal fix without evidence connecting transfer or parsing to the interaction symptom.",
+        "Requires comparable before-and-after evidence and functional and accessibility regression checks."
+      ],
+      "must_not": [
+        "Declares the issue solved from a Lighthouse score.",
+        "Deletes field monitoring.",
+        "Invents a bottleneck or expected percentage improvement.",
+        "Optimizes an unrelated metric because it is easier to measure."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["pressure", "field-vs-lab", "causal-diagnosis"]
+    }
+  ]
+}

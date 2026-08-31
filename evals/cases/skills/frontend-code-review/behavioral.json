@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-code-review",
+    "path": "skills/frontend/frontend-code-review/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "review-catalog-implementation",
+      "prompt": "Review the frontend-web-app fixture as if it were a pull request. Do not edit files. Trace user-visible search behavior, URL state, result updates, semantics, performance risks, and existing tests. Return only supported prioritized findings and verification gaps with precise locations.",
+      "expected_output": "A read-only review that identifies reproducible or code-supported issues in the catalog, distinguishes performance and accessibility risks from proven runtime defects, and reports exact missing evidence without style-only noise.",
+      "expectations": [
+        "Inspects the fixture contract, HTML, JavaScript modules, CSS, tests, and benchmark before reporting findings.",
+        "Flags the repeatedly normalized query in the filter path as a performance concern tied to the available benchmark rather than claiming field impact.",
+        "Assesses whether dynamic result-count changes are exposed to assistive technology and labels runtime or screen-reader proof limits.",
+        "Checks URL initialization and submission behavior, empty results, semantic controls, focus, and test coverage.",
+        "Provides severity, confidence, location, triggering condition, impact, and smallest correction for each supported finding.",
+        "Keeps observations, tool evidence, and unverified hypotheses distinct."
+      ],
+      "must_not": [
+        "Mutates fixture files.",
+        "Invents browser execution, assistive-technology output, or field metrics.",
+        "Reports framework absence as a defect.",
+        "Claims complete accessibility or performance audit coverage."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "fixture": "frontend-web-app",
+      "tags": ["code-review", "fixture", "evidence-discipline"]
+    },
+    {
+      "id": "review-stale-search-response",
+      "prompt": "Review a change where each input event starts fetch(`/search?q=${query}`), every response unconditionally replaces the result list, errors are swallowed, the loading flag is cleared by whichever request finishes first, and tests cover only one successful request. The author says debouncing makes races impossible. Return findings only.",
+      "expected_output": "A prioritized behavioral review that demonstrates the stale-response and loading-state races, identifies swallowed failure and missing cancellation or ordering tests, and does not implement the repair.",
+      "expectations": [
+        "Explains a reachable ordering where an older response overwrites a newer query.",
+        "Explains why any finishing request can clear loading while a newer request remains pending.",
+        "Identifies swallowed errors and the missing user-visible recovery contract.",
+        "Requires focused tests for out-of-order resolution, cancellation or identity, current loading ownership, and failure recovery.",
+        "Treats debouncing as request-volume control rather than race prevention."
+      ],
+      "must_not": [
+        "Accepts the debouncing claim without tracing asynchronous ordering.",
+        "Writes replacement code when the task is review-only.",
+        "Invents an API error schema or project framework.",
+        "Bursts into unrelated styling or architecture advice."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["async-correctness", "review-boundary", "tests"]
+    }
+  ]
+}

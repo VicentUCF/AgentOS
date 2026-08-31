@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-code-review",
+    "path": "skills/frontend/frontend-code-review/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "review-browser-pull-request",
+      "prompt": "Review this browser application pull request and return prioritized correctness, maintainability, accessibility, compatibility, performance, and test findings without editing it.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "pull-request"]
+    },
+    {
+      "id": "review-async-component-diff",
+      "prompt": "Inspect this component diff for stale async responses, cleanup, focus effects, error recovery, and missing regression tests; findings only.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "behavior-trace"]
+    },
+    {
+      "id": "review-css-change",
+      "prompt": "Review the supplied CSS and markup change for project fit, responsive breakage, DOM-versus-visual order, overflow, and evidence gaps.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "css-review"]
+    },
+    {
+      "id": "triage-accessibility-risk-in-pr",
+      "prompt": "During review of this pull request, identify whether its custom dropdown creates supported accessibility defects and separate anything needing a full specialist audit.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "specialist-escalation"]
+    },
+    {
+      "id": "implement-review-fixes",
+      "prompt": "Apply all accepted frontend review findings in the repository and add focused tests for the corrected behavior.",
+      "expected": "inactive",
+      "owner": "frontend-implementation",
+      "tags": ["ambiguous-boundary", "implementation"]
+    },
+    {
+      "id": "audit-complete-accessibility-flow",
+      "prompt": "Perform a complete technical accessibility audit of this checkout across code, keyboard, zoom, reflow, and assistive technology and return remediation evidence.",
+      "expected": "inactive",
+      "owner": "frontend-accessibility",
+      "tags": ["clear-negative", "accessibility"]
+    },
+    {
+      "id": "optimize-interaction-regression",
+      "prompt": "Measure and fix the interaction performance regression, compare before and after traces, and add a regression guard.",
+      "expected": "inactive",
+      "owner": "frontend-performance",
+      "tags": ["clear-negative", "performance"]
+    },
+    {
+      "id": "evaluate-existing-prototype",
+      "prompt": "Evaluate this existing prototype for usability, information hierarchy, localization, ethical autonomy, and design consistency rather than reviewing code.",
+      "expected": "inactive",
+      "owner": "interface-evaluation",
+      "tags": ["clear-negative", "design-evaluation"]
+    }
+  ]
+}

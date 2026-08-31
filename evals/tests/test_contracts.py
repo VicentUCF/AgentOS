@@ -26,21 +26,28 @@ class ContractTests(unittest.TestCase):
             {
                 "agentos-architect",
                 "agentos-context-engineer",
+                "agentos-frontend-engineer",
                 "agentos-seo-copywriter",
                 "agentos-ui-ux-designer",
                 "agentos-design",
                 "context-discovery",
                 "context-efficiency-audit",
+                "frontend-accessibility",
+                "frontend-code-review",
+                "frontend-delivery",
+                "frontend-implementation",
+                "frontend-performance",
                 "interface-asset-production",
                 "interface-design",
                 "interface-design-delivery",
                 "interface-design-handoff",
                 "interface-evaluation",
                 "seo-copywriting",
+                "web-platform-compatibility",
             },
             {capability.name for capability in capabilities},
         )
-        self.assertEqual(23, len(eval_files))
+        self.assertEqual(35, len(eval_files))
 
     def test_static_validation_is_deterministic(self) -> None:
         first, _, _ = validate_static(ROOT)

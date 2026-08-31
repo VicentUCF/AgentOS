@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-implementation",
+    "path": "skills/frontend/frontend-implementation/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "implement-approved-account-form",
+      "prompt": "Implement the approved account form in this existing Web application, including validation, pending, success, error, and retry states and the project's tests.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "state-coverage"]
+    },
+    {
+      "id": "refactor-browser-state",
+      "prompt": "Refactor this frontend route so URL state and component state have clear ownership while preserving behavior and updating focused tests.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "refactor"]
+    },
+    {
+      "id": "fix-async-ui-race",
+      "prompt": "Fix the browser UI race that lets an older search response overwrite newer results, preserve cancellation and recovery, and prove it with tests.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "frontend-defect"]
+    },
+    {
+      "id": "implement-from-handoff",
+      "prompt": "Take this approved design-system handoff and implement the mapped components, responsive states, keyboard behavior, and error recovery in the target repository.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "handoff-to-code"]
+    },
+    {
+      "id": "design-new-checkout-flow",
+      "prompt": "Create the information architecture, interaction model, screens, and wireframes for a new checkout; no code implementation is requested.",
+      "expected": "inactive",
+      "owner": "interface-design",
+      "tags": ["clear-negative", "design"]
+    },
+    {
+      "id": "review-frontend-pull-request",
+      "prompt": "Review this frontend pull request for correctness and maintainability and return findings only; do not modify files.",
+      "expected": "inactive",
+      "owner": "frontend-code-review",
+      "tags": ["ambiguous-boundary", "read-only-review"]
+    },
+    {
+      "id": "assess-popover-support",
+      "prompt": "Determine whether the Popover API is appropriate for our browser matrix and specify the fallback; do not implement it yet.",
+      "expected": "inactive",
+      "owner": "web-platform-compatibility",
+      "tags": ["clear-negative", "compatibility"]
+    },
+    {
+      "id": "audit-form-accessibility",
+      "prompt": "Audit the implemented signup form for semantic, keyboard, focus, error, reflow, and screen-reader issues and return findings without fixes.",
+      "expected": "inactive",
+      "owner": "frontend-accessibility",
+      "tags": ["clear-negative", "accessibility-audit"]
+    }
+  ]
+}

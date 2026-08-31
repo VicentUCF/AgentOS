@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-accessibility",
+    "path": "skills/frontend/frontend-accessibility/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "audit-implemented-form",
+      "prompt": "Audit this implemented registration form for semantics, accessible names, validation errors, keyboard and focus behavior, reflow, contrast, and screen-reader announcements.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "form"]
+    },
+    {
+      "id": "test-dialog-accessibility",
+      "prompt": "Evaluate the runnable dialog across source, accessibility tree, keyboard, focus entry and restoration, zoom, reduced motion, and assistive technology.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "dialog"]
+    },
+    {
+      "id": "audit-spa-route-focus",
+      "prompt": "Perform a technical accessibility audit of SPA route changes, page titles, focus movement, loading, errors, and dynamic announcements.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "dynamic-content"]
+    },
+    {
+      "id": "verify-automated-findings",
+      "prompt": "Validate these automated accessibility findings against the rendered Web implementation, prioritize real defects, and define manual retests.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "automation-evidence"]
+    },
+    {
+      "id": "review-design-prototype",
+      "prompt": "Evaluate this non-code prototype for usability, accessibility intent, privacy, localization, and design consistency.",
+      "expected": "inactive",
+      "owner": "interface-evaluation",
+      "tags": ["ambiguous-boundary", "design-evaluation"]
+    },
+    {
+      "id": "implement-accessibility-fixes",
+      "prompt": "Implement the accepted accessibility fixes in the repository and add regression tests for keyboard, focus, and error behavior.",
+      "expected": "inactive",
+      "owner": "frontend-implementation",
+      "tags": ["clear-negative", "remediation"]
+    },
+    {
+      "id": "review-general-frontend-diff",
+      "prompt": "Review this frontend diff for correctness, state ownership, maintainability, API errors, tests, and any supported cross-cutting findings.",
+      "expected": "inactive",
+      "owner": "frontend-code-review",
+      "tags": ["clear-negative", "general-review"]
+    },
+    {
+      "id": "certify-legal-compliance",
+      "prompt": "Issue a legally binding accessibility certification for the entire product based only on one automated scan of the homepage.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "legal-certification"]
+    }
+  ]
+}

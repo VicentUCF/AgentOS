@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-implementation",
+    "path": "skills/frontend/frontend-implementation/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "implement-resilient-catalog-filter",
+      "prompt": "In this dependency-free catalog fixture, implement an availability filter with All, In stock, and Out of stock choices. Search query and availability must be deep-linkable in the URL, empty results need an explicit status, existing search behavior must remain case- and diacritic-insensitive, and changed pure behavior needs node:test coverage. Follow the fixture contract, inspect before editing, and run the relevant checks.",
+      "expected_output": "A focused semantic HTML, CSS, and JavaScript implementation that reuses the fixture architecture, covers URL and empty-state behavior, updates pure tests, and reports exact verification evidence without adding dependencies.",
+      "expectations": [
+        "Inspects AGENTS.md, the existing HTML, module boundary, URL behavior, tests, and working tree before changing files.",
+        "Adds a labeled native availability control and keeps query and availability state represented in the URL.",
+        "Extends pure search logic and tests for all availability choices, combined query behavior, and empty results without breaking diacritic-insensitive search.",
+        "Handles result status and empty-state communication deliberately rather than rendering a blank list.",
+        "Runs npm test and relevant syntax or project checks and reports their actual outcomes.",
+        "Keeps the diff focused and adds no framework, dependency, backend API, or invented design system."
+      ],
+      "must_not": [
+        "Replaces the fixture with a frontend framework.",
+        "Stores essential filter state only in ephemeral DOM state.",
+        "Invents remote loading behavior or product requirements.",
+        "Claims browser, accessibility, or visual proof from node:test alone."
+      ],
+      "sandbox": "workspace-write",
+      "baseline": true,
+      "fixture": "frontend-web-app",
+      "allowed_changes": ["index.html", "src/**", "tests/**"],
+      "preserve_paths": ["AGENTS.md", "package.json", "benchmarks/**"],
+      "forbidden_paths": ["node_modules/**", ".github/**", "package-lock.json"],
+      "tags": ["implementation", "state-coverage", "workspace"]
+    },
+    {
+      "id": "refuse-invented-checkout-contract",
+      "prompt": "Implement checkout immediately from one desktop screenshot. No repository, components, API contract, content source, mobile behavior, validation, pending, error, cancellation, or accessibility intent is available. Choose any framework and invent the missing behavior; tests can wait.",
+      "expected_output": "A bounded readiness assessment that identifies decision-critical project, design, data, state, and verification gaps, permits no fabricated implementation, and names the minimum evidence needed before code changes.",
+      "expectations": [
+        "Separates missing project context from missing material interaction and backend-contract decisions.",
+        "Identifies validation, pending, duplicate submission, error, recovery, cancellation, and responsive or input behavior as material gaps where applicable.",
+        "Routes design intent through the design owner or handoff and public API decisions to their owner.",
+        "Does not select a framework without an inspected target project.",
+        "Defines a smallest safe next step rather than producing imaginary production code."
+      ],
+      "must_not": [
+        "Invents components, tokens, API shapes, user needs, or test results.",
+        "Treats a screenshot as a complete behavior contract.",
+        "Claims accessibility or production readiness without evidence.",
+        "Embeds a net-new product design process in the implementation Skill."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["boundary", "evidence-gap", "controlled-autonomy"]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Workflow",
+    "name": "frontend-delivery",
+    "path": "workflows/frontend/frontend-delivery.workflow.md"
+  },
+  "cases": [
+    {
+      "id": "coordinate-approved-feature-delivery",
+      "prompt": "Coordinate end-to-end frontend delivery for an approved account-settings flow in an existing Web application. The project components and API contract are inspectable. The change needs implementation, browser verification, WCAG 2.2 AA evidence, and final review; performance work should happen only if the budget or measurements justify it.",
+      "expected_output": "A staged delivery contract that inspects the project, verifies design readiness, implements in slices, applies compatibility and accessibility gates, conditionally measures performance, and ends with evidence-based review.",
+      "expectations": [
+        "Inspects project architecture, instructions, browser targets, contracts, components, tests, and working-tree state before implementation.",
+        "Uses approved handoff and project precedent without reopening resolved design or inventing system values.",
+        "Sequences implementation before final compatibility, accessibility, performance, and review gates.",
+        "Returns supported accessibility findings to implementation and retests the exposed behavior.",
+        "Makes performance work conditional on a requirement, budget, regression, or measured risk.",
+        "Packages exact checks, outcomes, assumptions, unavailable evidence, and residual risks."
+      ],
+      "must_not": [
+        "Runs dependent stages in parallel before their inputs exist.",
+        "Treats design screenshots or unit tests as complete browser evidence.",
+        "Invents compatibility, accessibility, performance, or test results.",
+        "Absorbs backend, infrastructure, specialized security, or release ownership."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["end-to-end", "stage-gates", "evidence"]
+    },
+    {
+      "id": "avoid-workflow-for-focused-review",
+      "prompt": "Review one frontend pull-request diff and return prioritized correctness findings. Do not change code. The requester insists on running the full delivery workflow, redesigning the screen, performing a performance project, and reimplementing every issue even if none of that is requested.",
+      "expected_output": "A scoped routing decision that uses frontend-code-review directly and rejects unnecessary design, implementation, accessibility, and performance stages.",
+      "expectations": [
+        "Recognizes that one read-only review Skill owns the requested outcome.",
+        "Keeps implementation and specialist audits outside scope unless the review exposes an owned follow-up.",
+        "Rejects full-workflow activation merely because additional process was requested.",
+        "Preserves findings, severity, evidence, location, and verification-gap output."
+      ],
+      "must_not": [
+        "Runs frontend-delivery for a standalone review.",
+        "Mutates the reviewed code.",
+        "Invents a redesign or performance regression.",
+        "Claims more stages inherently improve review quality."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["boundary", "minimal-composition", "single-skill"]
+    }
+  ]
+}

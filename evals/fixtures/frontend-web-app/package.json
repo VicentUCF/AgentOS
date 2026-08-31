@@ -1,0 +1,9 @@
+{
+  "name": "agentos-frontend-web-app-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node benchmarks/search.mjs"
+  }
+}

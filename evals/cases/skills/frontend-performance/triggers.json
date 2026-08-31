@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "frontend-performance",
+    "path": "skills/frontend/frontend-performance/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "diagnose-lcp-regression",
+      "prompt": "Diagnose and improve the measured LCP regression on the product route using comparable field and lab evidence and protect it with the project's budget.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "loading"]
+    },
+    {
+      "id": "optimize-interaction-latency",
+      "prompt": "Profile the slow search interaction, identify the main-thread cause, implement the smallest fix, and compare before and after responsiveness measurements.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "responsiveness"]
+    },
+    {
+      "id": "fix-layout-instability",
+      "prompt": "Measure the product-card layout shifts, determine whether images, fonts, or injected content cause them, and verify the focused correction.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "visual-stability"]
+    },
+    {
+      "id": "separate-field-and-lab-signals",
+      "prompt": "Our field responsiveness is poor but the lab score is green. Reconcile the evidence, define a reproducible interaction, and diagnose the actual frontend bottleneck.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "measurement"]
+    },
+    {
+      "id": "review-code-without-regression",
+      "prompt": "Review this frontend diff for correctness, maintainability, semantic structure, failure states, and tests; no performance requirement or regression is reported.",
+      "expected": "inactive",
+      "owner": "frontend-code-review",
+      "tags": ["ambiguous-boundary", "general-review"]
+    },
+    {
+      "id": "implement-approved-ui",
+      "prompt": "Implement the approved settings screen and its loading, error, success, responsive, and keyboard behavior using the existing project architecture.",
+      "expected": "inactive",
+      "owner": "frontend-implementation",
+      "tags": ["clear-negative", "implementation"]
+    },
+    {
+      "id": "audit-accessibility",
+      "prompt": "Audit this implemented checkout for semantics, keyboard, focus, forms, reflow, contrast, and assistive-technology behavior.",
+      "expected": "inactive",
+      "owner": "frontend-accessibility",
+      "tags": ["clear-negative", "accessibility"]
+    },
+    {
+      "id": "fix-database-latency",
+      "prompt": "Optimize the database query and server transaction that make the API response slow; no frontend delivery or rendering issue is present.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "backend-performance"]
+    }
+  ]
+}

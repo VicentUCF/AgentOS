@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "web-platform-compatibility",
+    "path": "skills/frontend/web-platform-compatibility/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "assess-popover-api",
+      "prompt": "Assess whether we can adopt the Popover API for our declared browser and webview matrix, including feature detection, fallback, and required tests.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "web-api"]
+    },
+    {
+      "id": "evaluate-css-anchor-positioning",
+      "prompt": "Check current CSS anchor positioning support and interoperability for our target browsers and recommend native use, progressive enhancement, fallback, or deferral.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive", "css"]
+    },
+    {
+      "id": "decide-webview-feature",
+      "prompt": "Determine whether this Web API is safe in our embedded iOS and Android webviews, including secure-context and permission constraints.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive", "webview"]
+    },
+    {
+      "id": "compare-polyfill-or-fallback",
+      "prompt": "Compare native support, behavior detection, a fallback, and the proposed polyfill for this newly available browser feature before we adopt it.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "adoption-decision"]
+    },
+    {
+      "id": "implement-supported-feature",
+      "prompt": "The project's compatibility tests already establish support; implement the approved feature in the existing frontend and add its behavior tests.",
+      "expected": "inactive",
+      "owner": "frontend-implementation",
+      "tags": ["ambiguous-boundary", "implementation"]
+    },
+    {
+      "id": "review-unrelated-component",
+      "prompt": "Review this component diff for stale state, error recovery, maintainability, and missing unit tests; browser feature support is not in question.",
+      "expected": "inactive",
+      "owner": "frontend-code-review",
+      "tags": ["clear-negative", "review"]
+    },
+    {
+      "id": "audit-keyboard-focus",
+      "prompt": "Audit the implemented modal for keyboard navigation, focus containment and restoration, accessible naming, reflow, and screen-reader behavior.",
+      "expected": "inactive",
+      "owner": "frontend-accessibility",
+      "tags": ["clear-negative", "accessibility"]
+    },
+    {
+      "id": "measure-web-vitals-regression",
+      "prompt": "Diagnose and improve the measured LCP and interaction regression with comparable before-and-after evidence.",
+      "expected": "inactive",
+      "owner": "frontend-performance",
+      "tags": ["clear-negative", "performance"]
+    }
+  ]
+}
