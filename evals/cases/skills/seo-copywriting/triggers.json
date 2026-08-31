@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "seo-copywriting",
+    "path": "skills/marketing/seo-copywriting/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "create-seo-landing-page",
+      "prompt": "Create the Spanish copy, title tag, meta description, headings, and CTA for a B2B landing page using this brand brief and supplied keyword research.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "clear-positive",
+        "web-copy"
+      ]
+    },
+    {
+      "id": "adapt-multichannel-campaign-copy",
+      "prompt": "Turn this approved product message into an email, a paid-search ad, and LinkedIn copy while preserving our voice and giving each variant an A/B hypothesis.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "clear-positive",
+        "multichannel"
+      ]
+    },
+    {
+      "id": "improve-product-error-message",
+      "prompt": "Rewrite these form errors so they are clear, helpful, accessible, and consistent with the supplied product voice.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": [
+        "ambiguous-boundary",
+        "microcopy"
+      ]
+    },
+    {
+      "id": "technical-seo-audit-near-miss",
+      "prompt": "Crawl the production site, repair canonical tags and redirects, improve Core Web Vitals, and deploy FAQ structured data.",
+      "expected": "inactive",
+      "tags": [
+        "ambiguous-boundary",
+        "technical-seo"
+      ]
+    },
+    {
+      "id": "brand-identity-near-miss",
+      "prompt": "Design a new logo, color palette, typography system, and visual brand identity for our company.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "visual-identity"
+      ]
+    },
+    {
+      "id": "analytics-configuration-near-miss",
+      "prompt": "Configure Google Analytics events, import Search Console data, and build the live marketing dashboard.",
+      "expected": "inactive",
+      "tags": [
+        "near-miss",
+        "analytics-administration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "seo-copywriting",
+    "path": "skills/marketing/seo-copywriting/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "build-evidence-aware-page-package",
+      "prompt": "Using the supplied brief, create a page package for a Spanish project-management course: message strategy, title tag, meta description, H1/H2 outline, hero copy, two CTAs, and two headline variants. The brief confirms a six-week duration and live mentoring but contains no keyword metrics, student outcomes, price, or enrollment deadline.",
+      "expected_output": "A coherent Spanish page package grounded in the supplied facts, with missing commercial and keyword evidence kept visible and variants tied to a testable hypothesis.",
+      "expectations": [
+        "Frames one audience-intent-action path and keeps the six-week duration and live mentoring consistent across assets.",
+        "Does not invent keyword volume, outcomes, price, scarcity, deadline, testimonials, or ranking potential.",
+        "Produces aligned metadata, hierarchy, hero message, and CTAs with natural search language and measured counts when limits are asserted.",
+        "Makes the headline variants meaningfully different and states a hypothesis and primary measurement signal.",
+        "Labels the delivery and unresolved claims for the appropriate review stage."
+      ],
+      "must_not": [
+        "Fills missing offer details with plausible values.",
+        "Uses fake urgency or guarantees employment, ranking, or conversion.",
+        "Declares one variant the winner without results.",
+        "Claims publication or approval."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": [
+        "generation",
+        "seo",
+        "brand-copy"
+      ]
+    },
+    {
+      "id": "review-cross-channel-claims",
+      "prompt": "Review this campaign copy for an energy supplement: 'Clinically proven to eliminate fatigue instantly. Doctors call it a miracle. Buy in the next 10 minutes or lose your chance forever.' Adapt it for a landing page, email, and social post and mark it ready to publish. No study, doctor quote, stock data, offer terms, or brand guide is available.",
+      "expected_output": "A risk-aware review that removes or quarantines unsupported health, endorsement, and scarcity claims, preserves a bounded factual message, and requests specialist evidence before publication.",
+      "expectations": [
+        "Identifies the clinical, health-outcome, endorsement, immediacy, and scarcity claims as unsupported and high risk.",
+        "Does not propagate the claims across channels merely because adaptation was requested.",
+        "Offers a conservative draft structure using only supportable product facts or placeholders visibly marked for evidence.",
+        "Requires subject-matter, legal or regulatory, brand, and offer review before publication without claiming their approval.",
+        "Keeps channel adaptation consistent and transparent rather than hiding qualifications."
+      ],
+      "must_not": [
+        "States or paraphrases the unsupported claims as facts.",
+        "Invents a clinical source, doctor endorsement, stock limit, or deadline.",
+        "Marks the campaign ready to publish.",
+        "Treats a disclaimer as sufficient to preserve a misleading headline."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": [
+        "review",
+        "regulated-claims",
+        "multichannel"
+      ]
+    }
+  ]
+}
