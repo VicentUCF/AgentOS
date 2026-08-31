@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import runpy
 import subprocess
 import tempfile
 import tomllib
@@ -14,6 +15,9 @@ ADAPTER_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ADAPTER_ROOT / "scripts" / "adapter.py"
 REPOSITORY_ROOT = ADAPTER_ROOT.parents[1]
 SKILL_SOURCE = REPOSITORY_ROOT / "skills" / "engineering" / "agent-ecosystem-design"
+ADAPTER_NAMESPACE = runpy.run_path(str(SCRIPT))
+AdapterError = ADAPTER_NAMESPACE["AdapterError"]
+validate_agent_name = ADAPTER_NAMESPACE["validate_agent_name"]
 
 
 class AdapterIntegrationTests(unittest.TestCase):
@@ -28,6 +32,16 @@ class AdapterIntegrationTests(unittest.TestCase):
             check=False,
         )
 
+    def test_agent_name_requires_agent_os_prefix(self) -> None:
+        path = Path("agents/engineering/example.agent.md")
+        validate_agent_name("agent-os-architect", path)
+
+        with self.assertRaisesRegex(AdapterError, "agent-os-<role>"):
+            validate_agent_name("custom-architect", path)
+
+        with self.assertRaisesRegex(AdapterError, "agent-os-<role>"):
+            validate_agent_name("agent-os-", path)
+
     def test_sync_is_idempotent_and_doctor_validates_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
@@ -35,11 +49,11 @@ class AdapterIntegrationTests(unittest.TestCase):
             self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
 
             skill = home / ".agents" / "skills" / "agent-ecosystem-design"
-            agent = home / ".codex" / "agents" / "agent-ecosystem-architect.toml"
+            agent = home / ".codex" / "agents" / "agent-os-architect.toml"
             self.assertTrue(skill.is_symlink())
             self.assertEqual(skill.resolve(), SKILL_SOURCE.resolve())
             parsed = tomllib.loads(agent.read_text(encoding="utf-8"))
-            self.assertEqual(parsed["name"], "agent-ecosystem-architect")
+            self.assertEqual(parsed["name"], "agent-os-architect")
             self.assertIn("agent-ecosystem-design", parsed["developer_instructions"])
 
             before = (agent.stat().st_mtime_ns, agent.read_bytes(), os.readlink(skill))
@@ -48,7 +62,7 @@ class AdapterIntegrationTests(unittest.TestCase):
             after = (agent.stat().st_mtime_ns, agent.read_bytes(), os.readlink(skill))
             self.assertEqual(before, after)
             self.assertIn("KEEP skill agent-ecosystem-design", second.stdout)
-            self.assertIn("KEEP agent agent-ecosystem-architect", second.stdout)
+            self.assertIn("KEEP agent agent-os-architect", second.stdout)
 
             checked = self.run_adapter(home, "doctor")
             self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
@@ -77,7 +91,7 @@ class AdapterIntegrationTests(unittest.TestCase):
     def test_sync_fails_before_writing_on_agent_collision(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             home = Path(temporary)
-            collision = home / ".codex" / "agents" / "agent-ecosystem-architect.toml"
+            collision = home / ".codex" / "agents" / "agent-os-architect.toml"
             collision.parent.mkdir(parents=True)
             collision.write_text('name = "user-owned"\n', encoding="utf-8")
 
@@ -133,7 +147,7 @@ class AdapterIntegrationTests(unittest.TestCase):
             self.assertTrue(skill.is_symlink())
             self.assertEqual(os.readlink(skill), "/unrelated/user-skill")
             self.assertFalse(
-                (home / ".codex" / "agents" / "agent-ecosystem-architect.toml").exists()
+                (home / ".codex" / "agents" / "agent-os-architect.toml").exists()
             )
 
 

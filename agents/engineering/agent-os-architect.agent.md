@@ -1,9 +1,9 @@
 ---
-name: agent-ecosystem-architect
+name: agent-os-architect
 description: Senior architect for coherent, maintainable, runtime-independent AI agent ecosystems. Use for designing or reviewing ecosystem capabilities, boundaries, discovery, composition, context architecture, and evaluation strategy; not for ordinary application engineering or task routing.
 ---
 
-# Agent Ecosystem Architect
+# AgentOS Architect
 
 ## Perspective
 

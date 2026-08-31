@@ -38,6 +38,10 @@ reasoning effort, sandbox, MCP server, or skill override, so Codex inherits thos
 settings from the parent session. User-scoped skills remain available to the
 custom-agent session.
 
+The adapter enforces the canonical
+[AgentOS agent naming contract](../../core/definitions.md#agent) during
+discovery and rejects non-conforming agent names before writing any artifacts.
+
 The adapter records one ownership receipt per skill link under
 `$HOME/.codex/agent-ecosystem-adapter/skill-links/`. These receipts exist only to
 repair and safely remove links; discovery remains filesystem- and metadata-driven.
@@ -66,8 +70,8 @@ skill links whose targets match their ownership receipts. It leaves the
 
 ## Add a future agent or skill
 
-- Add an agent at `agents/<domain>/<name>.agent.md` with `name` and `description`
-  frontmatter and a non-empty instruction body.
+- Add an agent at `agents/<domain>/<name>.agent.md` with a canonical `name`, a
+  `description`, and a non-empty instruction body.
 - Add a skill directory at `skills/<domain>/<name>/` with a `SKILL.md` containing
   `name` and `description` frontmatter and a non-empty instruction body.
 - Run `./adapters/codex/sync.sh` and `./adapters/codex/doctor.sh`.

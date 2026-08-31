@@ -27,6 +27,9 @@ Project     = PROJECT-SPECIFIC CONTEXT
 ## Agent
 
 - **Responsibility:** Provides a specialized engineering perspective.
+- **Canonical identity:** AgentOS-provided agent names use
+  `agent-os-<role>` in lowercase kebab-case so they remain distinguishable from
+  agents created outside the library.
 - **Belongs here:** Role, scope, review lens, decision posture, output expectations, and when the perspective is useful.
 - **Does not belong here:** Step-by-step execution processes, tool-specific mechanics, broad orchestration, or reusable technical references.
 - **Adjacent concepts:** Agents may use skills. Workflows may compose agents. Agents must not become routers for other agents by default.
