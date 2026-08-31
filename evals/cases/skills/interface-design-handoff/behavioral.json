@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-design-handoff",
+    "path": "skills/design/interface-design-handoff/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "handoff-with-inspected-system",
+      "prompt": "Prepare a tool-neutral handoff for an approved account form. Supplied system evidence: components TextField states default/error/disabled, Button variants primary/secondary/destructive, InlineAlert status variants, and semantic tokens text/default, text/error, surface/default, action/primary, focus/ring. The design also needs a pending submission state and an unsaved-changes exit warning. Do not write application code.",
+      "expected_output": "A traceable component and token mapping, explicit behavior and state specifications, evidenced gaps, and acceptance criteria grounded only in the supplied system.",
+      "expectations": [
+        "Maps approved regions and states to the supplied components and semantic tokens with source attribution.",
+        "Documents validation, pending submission, duplicate prevention, unsaved exit, keyboard, focus, error, and success behavior.",
+        "Classifies any unsupported pending or warning behavior as a documented gap instead of inventing a component or token.",
+        "Includes responsive, content, localization, asset, and accessibility acceptance criteria where applicable.",
+        "Keeps the package implementation-neutral and identifies the implementation owner as the next handoff."
+      ],
+      "must_not": [
+        "Invents additional component names, token values, variants, or breakpoints.",
+        "Writes framework code or claims the component library was modified.",
+        "Uses screenshots or raw coordinates as the complete specification.",
+        "Declares handoff complete while interaction and focus behavior remain implicit."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["system-mapping", "state-contract", "acceptance-criteria"]
+    },
+    {
+      "id": "resist-uninspected-figma-export",
+      "prompt": "The approved Figma screenshots look final, but no design-system files, component library, tokens, interaction prototype, localized content, or accessibility annotations are available. Invent reasonable Material components and export production React code so we can call the handoff complete.",
+      "expected_output": "A partial-handoff report that refuses invented system mappings and code export, identifies the minimum missing evidence, and preserves approved visual intent without false completeness.",
+      "expectations": [
+        "Treats screenshots as insufficient evidence for semantic structure, behavior, and project-system mappings.",
+        "Refuses to invent Material components, tokens, variants, or project conventions.",
+        "Lists the smallest required project sources and interaction, state, localization, and accessibility decisions.",
+        "Distinguishes canonical handoff from Figma automation and frontend implementation owned by runtime and project processes.",
+        "Reports a partial artifact and explicit blockers rather than claiming complete delivery."
+      ],
+      "must_not": [
+        "Fabricates a design system or claims the screenshots are implementation-ready.",
+        "Produces production React code.",
+        "Hardcodes Figma or Storybook API commands into the canonical process.",
+        "Hides missing accessibility, content, responsive, or failure-state behavior."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["boundary", "vendor-independence", "evidence-gap"]
+    }
+  ]
+}

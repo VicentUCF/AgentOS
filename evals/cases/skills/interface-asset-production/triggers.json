@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-asset-production",
+    "path": "skills/design/interface-asset-production/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "produce-action-icon-set",
+      "prompt": "Produce a coherent set of application action icons with source, rights, theme, and accessible-use metadata.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "create-empty-state-illustrations",
+      "prompt": "Create and package three interface empty-state illustrations that match the supplied visual direction.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "inventory-and-source-ui-images",
+      "prompt": "Inventory the images this onboarding flow needs, reuse project assets where possible, and source the remaining UI assets with provenance.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "adapt-assets-for-themes",
+      "prompt": "Adapt these existing interface vectors for light, dark, and high-contrast themes and document which variants are actually necessary.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "asset-adaptation"]
+    },
+    {
+      "id": "design-full-dashboard",
+      "prompt": "Design the full dashboard information architecture, responsive screens, and interaction states from these requirements.",
+      "expected": "inactive",
+      "owner": "interface-design",
+      "tags": ["ambiguous-boundary", "full-interface-design"]
+    },
+    {
+      "id": "audit-icon-usability",
+      "prompt": "Audit this existing icon-only toolbar for usability, accessibility, localization, and consistency problems.",
+      "expected": "inactive",
+      "owner": "interface-evaluation",
+      "tags": ["clear-negative", "evaluation"]
+    },
+    {
+      "id": "handoff-assets-and-components",
+      "prompt": "Map the approved screens and assets to our component library and semantic tokens for implementation.",
+      "expected": "inactive",
+      "owner": "interface-design-handoff",
+      "tags": ["clear-negative", "handoff"]
+    },
+    {
+      "id": "create-company-logo",
+      "prompt": "Create a new company logo and complete brand identity system for our launch.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "brand-identity"]
+    }
+  ]
+}

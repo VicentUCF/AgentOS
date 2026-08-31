@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-design",
+    "path": "skills/design/interface-design/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "design-ticket-purchase-flow",
+      "prompt": "Turn these ticket-purchase requirements and user goals into an information architecture, user flow, screen inventory, and mobile-first wireframe specification.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "design-fitness-logging-screens",
+      "prompt": "Design the screens and states for a fitness app where novice and frequent users log daily activity.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "convert-stories-to-wireframes",
+      "prompt": "Convert these user stories and business rules into wireframe-ready view specifications, including empty and error states.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "design-adaptive-context-behavior",
+      "prompt": "Define how this new account-management flow should adapt across narrow and wide layouts, keyboard and touch input, text expansion, and user theme preferences.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "responsive-design"]
+    },
+    {
+      "id": "audit-existing-checkout",
+      "prompt": "Audit this existing checkout prototype for usability, WCAG risks, localization resilience, and deceptive patterns.",
+      "expected": "inactive",
+      "owner": "interface-evaluation",
+      "tags": ["ambiguous-boundary", "existing-interface"]
+    },
+    {
+      "id": "produce-ecommerce-icons",
+      "prompt": "Create and package a coherent icon set for ecommerce actions, with provenance and theme variants.",
+      "expected": "inactive",
+      "owner": "interface-asset-production",
+      "tags": ["clear-negative", "asset-production"]
+    },
+    {
+      "id": "map-approved-design-system",
+      "prompt": "Map these approved screens to the project's existing components and semantic tokens and prepare acceptance criteria.",
+      "expected": "inactive",
+      "owner": "interface-design-handoff",
+      "tags": ["clear-negative", "handoff"]
+    },
+    {
+      "id": "implement-react-dashboard",
+      "prompt": "Implement the supplied dashboard design as React components and CSS in this application.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "frontend-implementation"]
+    }
+  ]
+}

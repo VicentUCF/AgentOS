@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-evaluation",
+    "path": "skills/design/interface-evaluation/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "audit-checkout-prototype",
+      "prompt": "Review this checkout prototype and return prioritized, evidence-linked usability findings.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "review-interface-accessibility",
+      "prompt": "Evaluate these implemented screens for keyboard, focus, reflow, contrast, labels, errors, and target-size risks.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "synthesize-usability-findings",
+      "prompt": "Interpret these usability-test notes, consolidate duplicate issues, prioritize impacts, and propose the next validation step.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "interpret-ab-design-result",
+      "prompt": "Assess whether this A/B result supports changing the navigation and identify statistical, usability, and guardrail evidence still needed.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "experiment-evidence"]
+    },
+    {
+      "id": "design-new-account-flow",
+      "prompt": "Create the information architecture, screens, states, and responsive wireframes for a new account-management feature.",
+      "expected": "inactive",
+      "owner": "interface-design",
+      "tags": ["ambiguous-boundary", "net-new-design"]
+    },
+    {
+      "id": "generate-interface-illustrations",
+      "prompt": "Produce and package a consistent set of empty-state illustrations for this application.",
+      "expected": "inactive",
+      "owner": "interface-asset-production",
+      "tags": ["clear-negative", "asset-production"]
+    },
+    {
+      "id": "prepare-component-handoff",
+      "prompt": "Map this approved prototype to our actual tokens and components and document implementation acceptance criteria.",
+      "expected": "inactive",
+      "owner": "interface-design-handoff",
+      "tags": ["clear-negative", "handoff"]
+    },
+    {
+      "id": "fix-css-overflow",
+      "prompt": "Fix the CSS overflow bug in the supplied component and run its visual regression test.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "frontend-implementation"]
+    }
+  ]
+}

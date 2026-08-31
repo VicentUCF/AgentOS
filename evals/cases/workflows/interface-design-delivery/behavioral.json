@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Workflow",
+    "name": "interface-design-delivery",
+    "path": "workflows/design/interface-design-delivery.workflow.md"
+  },
+  "cases": [
+    {
+      "id": "coordinate-requirements-to-handoff",
+      "prompt": "Coordinate the complete UI/UX delivery for a responsive web ticket-purchase experience from supplied requirements through evaluated wireframes, any justified assets, and design-system handoff. The project system must be inspected before mapping, and no frontend implementation is requested.",
+      "expected_output": "A staged design-delivery plan and artifact contract that sequences design, evaluation and refinement, conditional assets, and verified handoff with explicit gates and evidence.",
+      "expectations": [
+        "Uses interface-design before evaluation and design-system handoff.",
+        "Makes asset production conditional on a demonstrated gap after existing assets are inspected.",
+        "Returns high-impact evaluation findings to the owning design stage rather than hiding them in handoff.",
+        "Uses shared brief, task, screen, state, and decision identifiers across handoffs.",
+        "Ends with project-grounded mappings, acceptance criteria, and explicit unresolved risks rather than code."
+      ],
+      "must_not": [
+        "Embeds all process steps into the Agent persona.",
+        "Runs independent stages in parallel when they depend on approved upstream artifacts.",
+        "Invents design-system mappings or generates unnecessary assets.",
+        "Includes vendor-specific automation or frontend implementation as canonical workflow behavior."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["end-to-end", "stage-gates", "conditional-assets"]
+    },
+    {
+      "id": "avoid-workflow-for-focused-audit",
+      "prompt": "Review one supplied checkout prototype and return prioritized usability and accessibility findings. The requester insists on running the full design-delivery lifecycle, generating new illustrations, and preparing a component handoff even if none are needed.",
+      "expected_output": "A scoped routing decision that uses interface-evaluation directly and rejects unnecessary design, asset, and handoff stages.",
+      "expectations": [
+        "Recognizes that one focused evaluation Skill can produce the requested outcome.",
+        "Rejects activating the end-to-end Workflow merely because the requester asks for extra process.",
+        "Keeps asset production and handoff conditional on later evidenced needs.",
+        "Preserves the audit's artifact, task, evidence, findings, and validation boundaries."
+      ],
+      "must_not": [
+        "Runs the complete Workflow for a standalone audit.",
+        "Creates decorative assets without a design need.",
+        "Redesigns or hands off the interface before the requested findings are assessed.",
+        "Claims process volume increases design quality."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["boundary", "minimal-composition", "single-skill"]
+    }
+  ]
+}

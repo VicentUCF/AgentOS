@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "trigger",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-design-handoff",
+    "path": "skills/design/interface-design-handoff/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "map-approved-screens",
+      "prompt": "Map these approved screens to the project's actual components, variants, and semantic tokens and prepare the handoff package.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "specify-component-behavior",
+      "prompt": "Document implementation-ready component behavior, states, content, keyboard interaction, responsive rules, and acceptance criteria for this approved design.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "reconcile-prototype-storybook",
+      "prompt": "Reconcile the approved prototype with the inspected Storybook library and identify reuse mappings and real system gaps.",
+      "expected": "activate",
+      "top_k": 1,
+      "tags": ["clear-positive"]
+    },
+    {
+      "id": "classify-token-component-gaps",
+      "prompt": "Determine whether the unmatched approved design needs documentation, a composition, a component variant, a semantic token, or a genuinely new component before handoff.",
+      "expected": "activate",
+      "top_k": 2,
+      "tags": ["ambiguous-boundary", "system-gap"]
+    },
+    {
+      "id": "design-new-service-flow",
+      "prompt": "Design the information architecture, task flow, screens, and responsive wireframes for a new service request feature.",
+      "expected": "inactive",
+      "owner": "interface-design",
+      "tags": ["ambiguous-boundary", "net-new-design"]
+    },
+    {
+      "id": "audit-existing-design",
+      "prompt": "Evaluate this existing prototype for usability, accessibility, privacy, localization, and consistency issues.",
+      "expected": "inactive",
+      "owner": "interface-evaluation",
+      "tags": ["clear-negative", "evaluation"]
+    },
+    {
+      "id": "create-new-illustrations",
+      "prompt": "Create and package a coherent set of interface illustrations with provenance and theme variants.",
+      "expected": "inactive",
+      "owner": "interface-asset-production",
+      "tags": ["clear-negative", "asset-production"]
+    },
+    {
+      "id": "implement-vue-components",
+      "prompt": "Implement the approved design in Vue, modify the component library, and run the application tests.",
+      "expected": "inactive",
+      "tags": ["clear-negative", "frontend-implementation"]
+    }
+  ]
+}

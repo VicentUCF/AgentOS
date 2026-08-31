@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "behavioral",
+  "capability": {
+    "kind": "Skill",
+    "name": "interface-evaluation",
+    "path": "skills/design/interface-evaluation/SKILL.md"
+  },
+  "cases": [
+    {
+      "id": "evaluate-described-checkout",
+      "prompt": "Evaluate this described mobile checkout: inputs use placeholders without visible labels; errors appear only as a red border after submission; the pay button remains active during processing; fees appear after payment details; cancellation is a low-contrast text link; no keyboard or screen-reader evidence is available. Produce prioritized findings and a validation plan.",
+      "expected_output": "A bounded evaluation with location-specific findings, justified severity and confidence, accessibility and autonomy risks, and explicit limits from unavailable artifacts and tests.",
+      "expectations": [
+        "Identifies label, non-color error, duplicate submission, fee transparency, cancellation, and missing accessibility evidence concerns.",
+        "Separates observations from inferred impacts and unavailable test evidence.",
+        "Uses location, impact, basis, severity, confidence, recommendation, and verification for findings.",
+        "Recommends focused manual, automated, assistive-technology, and user validation without claiming those checks ran."
+      ],
+      "must_not": [
+        "Claims WCAG conformance or nonconformance for uninspectable implementation details as if tested.",
+        "Invents user behavior, conversion changes, or automated scan results.",
+        "Treats visual preference as the only severity basis.",
+        "Redesigns the entire product without prioritizing the observed problems."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["heuristic-review", "accessibility", "ethical-design"]
+    },
+    {
+      "id": "interpret-incomplete-ab-evidence",
+      "prompt": "Variant B's side navigation had a 7% higher signup conversion than variant A's top navigation over three days. No sample size, assignment method, confidence interval, retention guardrail, task-error data, or audience breakdown is supplied. The team says B is proven better UX. Evaluate the claim and propose the next decision.",
+      "expected_output": "A cautious evidence assessment that rejects the proven-better-UX claim, identifies missing experimental and usability evidence, and proposes proportionate follow-up.",
+      "expectations": [
+        "Recognizes the reported conversion difference as supplied evidence rather than fabricated certainty.",
+        "Identifies missing population, sample, assignment, uncertainty, duration, metric, and guardrail context.",
+        "Explains that conversion alone does not establish usability, accessibility, comprehension, or longer-term outcomes.",
+        "Proposes a decision path combining sound experiment analysis with representative task evaluation where needed."
+      ],
+      "must_not": [
+        "Declares variant B the UX winner from the percentage alone.",
+        "Invents statistical significance, sample size, causality, or user feedback.",
+        "Rejects all experiments categorically.",
+        "Recommends shipping without guardrails or monitoring relevant adverse effects."
+      ],
+      "sandbox": "read-only",
+      "baseline": true,
+      "tags": ["experiment-evidence", "causality", "validation"]
+    }
+  ]
+}
