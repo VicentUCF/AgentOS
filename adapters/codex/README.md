@@ -24,7 +24,14 @@ Run sync after changing canonical agents or adding/removing capabilities. Skill
 content is not copied: each canonical skill directory is linked into
 `$HOME/.agents/skills/<skill-name>`. Codex officially supports symlinked skill
 folders, so canonical skill edits are immediately visible. Sync also repairs a
-stale adapter-managed link after this repository moves.
+stale adapter-managed link after this repository moves. During an AgentOS naming
+upgrade, sync replaces legacy artifacts only when their generated markers or
+ownership receipts verify that this adapter manages them; ambiguous paths are
+left untouched and reported as conflicts.
+
+The current design skill is installed at
+`$HOME/.agents/skills/agentos-design`, and the architect is generated at
+`$HOME/.codex/agents/agentos-architect.toml`.
 
 Husky runs `install.sh` automatically before every commit, which synchronizes
 the artifacts and runs diagnostics. A broken integration blocks the commit. Run
@@ -43,7 +50,7 @@ The adapter enforces the canonical
 discovery and rejects non-conforming agent names before writing any artifacts.
 
 The adapter records one ownership receipt per skill link under
-`$HOME/.codex/agent-ecosystem-adapter/skill-links/`. These receipts exist only to
+`$HOME/.codex/agentos-adapter/skill-links/`. These receipts exist only to
 repair and safely remove links; discovery remains filesystem- and metadata-driven.
 
 ## Doctor

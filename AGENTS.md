@@ -1,4 +1,4 @@
-# Agent Ecosystem
+# AgentOS
 
 This repository contains a modular ecosystem of agents, skills, workflows, instructions, references, and runtime adapters.
 
@@ -113,7 +113,7 @@ Canonical ecosystem knowledge belongs in:
 ```text
 core/
 agents/
-skills/# Agent Ecosystem
+skills/# AgentOS
 
 This repository contains a modular ecosystem of agents, skills, workflows, instructions, references, and runtime adapters.
 

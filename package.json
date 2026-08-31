@@ -1,5 +1,5 @@
 {
-  "name": "agent-os",
+  "name": "agentos",
   "private": true,
   "scripts": {
     "prepare": "husky"

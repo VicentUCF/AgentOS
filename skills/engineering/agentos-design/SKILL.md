@@ -1,13 +1,13 @@
 ---
-name: agent-ecosystem-design
-description: Designs, extends, and reviews runtime-independent agent ecosystem capabilities. Use when creating or changing agents, skills, workflows, instructions, references, templates, schemas, evals, or adapters; reorganizing capability architecture; reducing duplication; improving discovery; or evolving capability contracts. Do not use for ordinary application development that does not change the agent ecosystem.
+name: agentos-design
+description: Designs, extends, and reviews runtime-independent AgentOS capabilities. Use when creating or changing agents, skills, workflows, instructions, references, templates, schemas, evals, or adapters; reorganizing capability architecture; reducing duplication; improving discovery; or evolving capability contracts. Do not use for ordinary application development that does not change AgentOS.
 ---
 
-# Agent Ecosystem Design
+# AgentOS Design
 
 ## Purpose
 
-Use this process to evolve an agent ecosystem without eroding ownership,
+Use this process to evolve AgentOS as an agent ecosystem without eroding ownership,
 discoverability, context efficiency, or runtime independence. It governs changes
 to ecosystem capabilities; it does not define a persona and does not apply merely
 because an ordinary engineering task is performed by an agent.
