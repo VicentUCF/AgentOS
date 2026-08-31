@@ -26,6 +26,11 @@ content is not copied: each canonical skill directory is linked into
 folders, so canonical skill edits are immediately visible. Sync also repairs a
 stale adapter-managed link after this repository moves.
 
+Husky runs `install.sh` automatically before every commit, which synchronizes
+the artifacts and runs diagnostics. A broken integration blocks the commit. Run
+`npm install` once after cloning to install the versioned Git hook. Manual sync
+remains available for changes that need to take effect before the next commit.
+
 Agents are generated as `$HOME/.codex/agents/<agent-name>.toml`. Canonical `name`
 and `description` become the same Codex fields, and the Markdown body (without
 frontmatter) becomes `developer_instructions`. The adapter does not set a model,
